@@ -1,0 +1,882 @@
+Yes ✅
+
+Here is the complete, **high-end, single-file solution** for **SUMO PARTY RENTALS**.
+
+I have combined all HTML, CSS, and JavaScript into **one single file** to make it **super easy for you to upload** to GitHub or Netlify without worrying about folder structures or missing links.
+
+### 🎯 **How to Deploy This (2 Minutes)**
+1.  Open your phone's file manager or VS Code.
+2.  Create a file named `index.html`.
+3.  **Copy and paste the ENTIRE code below** into it.
+4.  Upload this `index.html` file to your **GitHub Repository**.
+5.  Connect GitHub to **Netlify** (or Vercel).
+6.  Done! Your premium site is live.
+
+---
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumo Party Rentals | Premium Event Entertainment Kenya</title>
+    <meta name="description" content="Luxury event rentals and entertainment across Kenya. Bouncing castles, photo booths, gaming stations & more.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* ============================================================
+           SUMO PARTY RENTALS — PREMIUM DARK THEME STYLESHEET
+           Color Palette: Deep Black, Gold, Neon Purple, Electric Blue
+           ============================================================ */
+
+        :root {
+            --bg-dark: #050505;
+            --bg-card: #121212;
+            --gold: #FFD700;
+            --gold-dim: #B8860B;
+            --neon-purple: #bf9ff3;
+            --neon-blue: #00e5ff;
+            --white: #ffffff;
+            --text-gray: #a0a0a0;
+            --font-display: 'Syne', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --nav-height: 70px;
+            --transition-slow: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            --transition-fast: 0.3s ease;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-dark);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition-fast); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-fast);
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: #000;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(255, 215, 0, 0.5);
+            background: #ffe033;
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+        .btn-secondary:hover {
+            background: var(--white);
+            color: #000;
+        }
+        .section-tag {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: block;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: var(--white);
+            margin-bottom: 24px;
+        }
+        .highlight-text { color: var(--gold); }
+        
+        /* --- ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- NAVBAR --- */
+        #navbar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            transition: var(--transition-fast);
+        }
+        #navbar.scrolled {
+            background: rgba(5, 5, 5, 0.95);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo i { color: var(--gold); font-size: 1.8rem; }
+        .nav-links { display: flex; gap: 24px; }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-gray);
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--white);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: var(--gold);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .hamburger { display: none; font-size: 1.5rem; color: var(--white); cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+            overflow: hidden;
+            padding-top: var(--nav-height);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('https://images.unsplash.com/photo-1533174072545-e8c4aa901dd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+            background-size: cover;
+            opacity: 0.3;
+            filter: brightness(0.6);
+            z-index: 1;
+        }
+        .hero-bg-shapes {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .shape-glow {
+            position: absolute;
+            width: 300px; height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(191, 159, 243, 0.2), transparent);
+            animation: float 6s ease-in-out infinite;
+        }
+        .shape-glow:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .shape-glow:nth-child(2) { bottom: 20%; right: 10%; animation-delay: 2s; }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 0 24px;
+        }
+        .hero-headline {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            line-height: 1.05;
+            margin-bottom: 24px;
+            text-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        .hero-cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+        /* --- SERVICES / RENTALS --- */
+        .services { padding: 100px 0; background: var(--bg-dark); }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 32px;
+            transition: var(--transition-slow);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(191, 159, 243, 0.3);
+            box-shadow: 0 20px 60px rgba(191, 159, 243, 0.1);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--neon-purple);
+            margin-bottom: 24px;
+        }
+        .service-card:nth-child(even) .service-icon { color: var(--neon-blue); }
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+        .service-card p { color: var(--text-gray); margin-bottom: 20px; }
+        
+        /* --- EVENT TYPES --- */
+        .event-types { padding: 80px 0; background: linear-gradient(180deg, var(--bg-dark), #0f0f0f); }
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 48px;
+        }
+        .event-item {
+            text-align: center;
+            padding: 32px 20px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.02);
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+        .event-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: scale(1.02);
+        }
+        .event-icon {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+        .event-item h4 { font-family: var(--font-display); margin-bottom: 8px; }
+        .event-item p { font-size: 0.9rem; color: var(--text-gray); }
+
+        /* --- STATS --- */
+        .stats-section {
+            padding: 80px 0;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        .stat-item h2 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .stat-item p { color: var(--text-gray); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; }
+
+        /* --- PACKAGES --- */
+        .packages { padding: 100px 0; }
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .package-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .package-card.popular {
+            border: 2px solid var(--gold);
+            background: linear-gradient(145deg, #1a1a1a, #0d0d0d);
+        }
+        .popular-badge {
+            position: absolute;
+            top: -12px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: #000;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .price { font-size: 2.5rem; font-family: var(--font-display); font-weight: 700; margin: 20px 0; color: var(--white); }
+        .price span { font-size: 1rem; color: var(--text-gray); font-weight: 400; }
+        .features-list li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-gray);
+        }
+        .features-list i { color: var(--gold); }
+        
+        /* --- CONTACT FORM --- */
+        .contact-section { padding: 80px 0; background: linear-gradient(180deg, var(--bg-dark), #0a0a0a); }
+        .form-box {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .input-group { margin-bottom: 20px; }
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+        .input-field, select, textarea {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+        }
+        .input-field:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .wa-contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 40px;
+        }
+        .wa-card {
+            background: #128C7E;
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        .wa-card.phone { background: var(--white); color: #000; }
+        
+        /* --- FOOTER --- */
+        footer {
+            background: #000;
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-col h5 { color: var(--gold); margin-bottom: 16px; font-size: 1.1rem; }
+        .footer-col p, .footer-col a { color: var(--text-gray); font-size: 0.9rem; display: block; margin-bottom: 8px; }
+        .social-icons { display: flex; gap: 16px; margin-top: 20px; }
+        .social-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: white; transition: 0.3s; }
+        .social-icon:hover { background: var(--gold); color: #000; transform: translateY(-3px); }
+        .copyright { text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; font-size: 0.8rem; color: #555; }
+
+        /* --- FLOATING WHATSAPP --- */
+        .wa-float-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0; right: -100%;
+                height: 100vh;
+                width: 80%;
+                background: #050505;
+                flex-direction: column;
+                padding: 100px 40px;
+                transition: 0.4s ease;
+                border-left: 1px solid rgba(255,255,255,0.05);
+            }
+            .nav-links.active { right: 0; }
+            .hamburger { display: block; z-index: 1001; }
+            .hero-headline { font-size: 2.8rem; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .social-icons { justify-content: center; }
+            .wa-float-btn { width: 54px; height: 54px; font-size: 24px; bottom: 20px; right: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div id="loader" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#000;z-index:9999;display:flex;justify-content:center;align-items:center;flex-direction:column;">
+    <div style="color:var(--gold);font-family:'Syne';font-size:2rem;font-weight:800;margin-bottom:20px;">SUMO PARTY</div>
+    <div style="width:200px;height:4px;background:#222;border-radius:2px;overflow:hidden;">
+        <div id="load-bar" style="width:0%;height:100%;background:var(--gold);transition:width 2s;"></div>
+    </div>
+</div>
+
+<!-- Navigation -->
+<header id="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">
+            <i class="fas fa-crown"></i> SUMO PARTY
+        </a>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#services">Rentals</a>
+            <a href="#events">Events</a>
+            <a href="#packages">Packages</a>
+            <a href="#contact">Contact</a>
+            <a href="https://wa.me/254798978459" target="_blank" class="btn btn-primary" style="padding: 8px 20px; font-size:0.8rem; margin-left:10px;">Book Now</a>
+        </nav>
+        <div class="hamburger" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="hero-bg-shapes">
+        <div class="shape-glow"></div>
+        <div class="shape-glow"></div>
+        <!-- Confetti Particles (Simulated) -->
+        <div style="position:absolute;top:20%;left:20%;width:10px;height:10px;background:gold;border-radius:50%;opacity:0.5;"></div>
+        <div style="position:absolute;top:40%;right:15%;width:15px;height:15px;background:blue;border-radius:50%;opacity:0.5;"></div>
+        <div style="position:absolute;bottom:30%;left:10%;width:20px;height:20px;background:pink;border-radius:50%;opacity:0.5;"></div>
+    </div>
+    <div class="hero-content reveal">
+        <span class="section-tag">Premium Event Entertainment</span>
+        <h1 class="hero-headline">WE BRING THE<br><span class="highlight-text">PARTY TO LIFE</span></h1>
+        <p class="hero-sub">Premium party rentals & unforgettable experiences across Kenya. From corporate galas to birthday parties—we handle the magic.</p>
+        <div class="hero-cta-group">
+            <a href="#packages" class="btn btn-primary">View Packages</a>
+            <a href="#contact" class="btn btn-secondary">Book Your Event</a>
+        </div>
+    </div>
+</section>
+
+<!-- Services / Rentals -->
+<section class="services" id="services">
+    <div class="container">
+        <span class="section-tag reveal">Our Rentals</span>
+        <h2 class="section-title reveal">Curated For Your <span class="highlight-text">Perfect Night</span></h2>
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <i class="fas fa-camera service-icon"></i>
+                <h3>360 Photo Booth</h3>
+                <p>Capturing moments from every angle. Instant prints and social media sharing.</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fas fa-gamepad service-icon"></i>
+                <h3>PS5 Gaming Stations</h3>
+                <p>FIFA, NBA 2K, Tekken. Ultimate console gaming setup for competitive play.</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fas fa-torii-gate service-icon"></i>
+                <h3>Bouncing Castles</h3>
+                <p>Large & Medium inflatable castles perfect for kids' parties and school days.</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fas fa-flag-checkered service-icon"></i>
+                <h3>F1 Racing Simulators</h3>
+                <p>Professional grade racing simulators for adrenaline junkies.</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fas fa-microphone-alt service-icon"></i>
+                <h3>Acrobat Shows</h3>
+                <p>Incredible aerial acrobatics and stunt shows to wow your audience.</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fas fa-bullseye service-icon"></i>
+                <h3>Dart Games</h3>
+                <p>Eco-friendly dart boards for team building and casual competition.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Event Types -->
+<section class="event-types" id="events">
+    <div class="container">
+        <span class="section-tag reveal">Occasions</span>
+        <h2 class="section-title reveal">We Serve <span class="highlight-text">Every Occasion</span></h2>
+        <div class="event-grid">
+            <div class="event-item reveal">
+                <div class="event-icon"><i class="fas fa-birthday-cake"></i></div>
+                <h4>Birthday Parties</h4>
+                <p>Make birthdays unforgettable with premium entertainment.</p>
+            </div>
+            <div class="event-item reveal">
+                <div class="event-icon"><i class="fas fa-briefcase"></i></div>
+                <h4>Corporate Events</h4>
+                <p>Impress clients with professional entertainment solutions.</p>
+            </div>
+            <div class="event-item reveal">
+                <div class="event-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h4>School Fun Days</h4>
+                <p>Complete packages designed for safety and fun.</p>
+            </div>
+            <div class="event-item reveal">
+                <div class="event-icon"><i class="fas fa-heart"></i></div>
+                <h4>Weddings</h4>
+                <p>Add magic to the biggest day with premium experiences.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section reveal">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2 class="counter" data-target="500">0</h2>
+                <p>Events Served</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="counter" data-target="1200">0</h2>
+                <p>Happy Clients</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="counter" data-target="15">0</h2>
+                <p>Cities Covered</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Packages -->
+<section class="packages" id="packages">
+    <div class="container">
+        <span class="section-tag reveal">Packages</span>
+        <h2 class="section-title reveal">Choose Your <span class="highlight-text">Experience</span></h2>
+        <div class="package-grid">
+            <div class="package-card reveal">
+                <h3>Starter Package</h3>
+                <p class="text-gray">Perfect for small gatherings & kids' parties</p>
+                <div class="price">KES 15,000</div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> 1 Bouncing Castle (Small)</li>
+                    <li><i class="fas fa-check-circle"></i> 1 Game Station</li>
+                    <li><i class="fas fa-check-circle"></i> Basic Setup & Teardown</li>
+                    <li><i class="fas fa-check-circle"></i> Professional Attendant</li>
+                </ul>
+                <button onclick="openWhatsapp('Starter Package')" class="btn btn-secondary" style="margin-top:auto;width:100%">Request Quote</button>
+            </div>
+
+            <div class="package-card popular reveal">
+                <div class="popular-badge">Most Popular</div>
+                <h3>Premium Experience</h3>
+                <p class="text-gray">Ideal for birthdays & corporates</p>
+                <div class="price">KES 45,000</div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> 360 Photo Booth (100cm)</li>
+                    <li><i class="fas fa-check-circle"></i> PS5 Gaming Station + Screen</li>
+                    <li><i class="fas fa-check-circle"></i> 2 Giant Games of Choice</li>
+                    <li><i class="fas fa-check-circle"></i> Bouncing Castle (Medium)</li>
+                    <li><i class="fas fa-check-circle"></i> Social Media Ready Content</li>
+                </ul>
+                <button onclick="openWhatsapp('Premium Package')" class="btn btn-primary" style="margin-top:auto;width:100%">Request Quote</button>
+            </div>
+
+            <div class="package-card reveal">
+                <h3>Full Event Setup</h3>
+                <p class="text-gray">The ultimate party — schools, weddings & galas</p>
+                <div class="price">Custom Quote</div>
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> Sky360 Overhead Booth</li>
+                    <li><i class="fas fa-check-circle"></i> Racing Simulator</li>
+                    <li><i class="fas fa-check-circle"></i> 5+ Game Stations</li>
+                    <li><i class="fas fa-check-circle"></i> Acrobat Show (1 hr)</li>
+                    <li><i class="fas fa-check-circle"></i> Full Staff Team</li>
+                </ul>
+                <button onclick="openWhatsapp('Full Event Setup')" class="btn btn-secondary" style="margin-top:auto;width:100%">Request Quote</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Banner -->
+<section style="padding: 80px 0; background: linear-gradient(to right, #1a1a1a, #000); text-align:center;" class="reveal">
+    <div class="container">
+        <h2 style="font-family:'Syne';font-size:clamp(2rem,5vw,3rem);margin-bottom:20px;">READY TO CREATE AN UNFORGETTABLE EVENT?</h2>
+        <p style="color:#aaa;margin-bottom:30px;">Let's bring your vision to life. Get in touch and let Sumo Party Rentals handle the magic.</p>
+        <div style="display:flex;gap:15px;justify-content:center;">
+            <a href="https://wa.me/254798978459" class="btn btn-primary"><i class="fab fa-whatsapp"></i> Book Now</a>
+            <a href="#contact" class="btn btn-secondary">Get a Quote</a>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact-section" id="contact">
+    <div class="container">
+        <span class="section-tag reveal">Contact Us</span>
+        <h2 class="section-title reveal" style="text-align:center;">Get In <span class="highlight-text">Touch</span></h2>
+        
+        <div class="form-box reveal">
+            <form id="bookingForm" onsubmit="sendWhatsapp(event)">
+                <div class="input-group">
+                    <label>Your Name</label>
+                    <input type="text" id="name" class="input-field" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" class="input-field" required placeholder="07XX XXX XXX">
+                </div>
+                <div class="input-group">
+                    <label>Select Event Type</label>
+                    <select id="eventType" class="input-field">
+                        <option value="Birthday Party">Birthday Party</option>
+                        <option value="Corporate Event">Corporate Event</option>
+                        <option value="School Fun Day">School Fun Day</option>
+                        <option value="Wedding">Wedding</option>
+                        <option value="Private Party">Private Party</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Tell us about your event...</label>
+                    <textarea id="message" class="input-field" rows="4" placeholder="Date, location, number of guests..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%">Send via WhatsApp</button>
+            </form>
+
+            <div class="wa-contact">
+                <div class="wa-card phone">
+                    <i class="fas fa-phone"></i> 
+                    <div>Call Us<br><small>0798 978459</small></div>
+                </div>
+                <div class="wa-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>+254 798 978459<br><small>Online Now</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom:20px;">
+                    <i class="fas fa-crown"></i> SUMO PARTY
+                </a>
+                <p>Luxury event entertainment for discerning clients in Nairobi & beyond.</p>
+            </div>
+            <div class="footer-col">
+                <h5>Quick Links</h5>
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#packages">Pricing</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h5>Follow Us</h5>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Sumo Party Rentals. All rights reserved. Nairobi, Kenya.
+        </div>
+    </div>
+</footer>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/254798978459" class="wa-float-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+    // Loader
+    window.addEventListener('load', () => {
+        document.getElementById('load-bar').style.width = '100%';
+        setTimeout(() => {
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 500);
+        }, 1800);
+    });
+
+    // Mobile Menu
+    function toggleMenu() {
+        document.getElementById('navLinks').classList.toggle('active');
+    }
+
+    // Sticky Navbar
+    window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Intersection Observer for Scroll Animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Counter Animation
+    const statsSection = document.querySelector('.stats-section');
+    let counted = false;
+
+    window.addEventListener('scroll', () => {
+        if (!counted && window.scrollY + window.innerHeight > statsSection.offsetTop) {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / 50;
+                const updateCounter = () => {
+                    const c = +counter.innerText.replace(',','');
+                    if (c < target) {
+                        counter.innerText = Math.ceil(c + increment).toLocaleString();
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.innerText = target.toLocaleString() + "+";
+                    }
+                };
+                updateCounter();
+            });
+            counted = true;
+        }
+    });
+
+    // WhatsApp Functionality
+    function openWhatsapp(packageName) {
+        const msg = `Hello Sumo Party! I am interested in the ${packageName}.`;
+        window.open(`https://wa.me/254798978459?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function sendWhatsapp(e) {
+        e.preventDefault();
+        const name = document.getElementById('name').value;
+        const type = document.getElementById('eventType').value;
+        const msg = document.getElementById('message').value;
+        const phone = document.getElementById('phone').value;
+        
+        const fullMsg = `New Booking Inquiry:%0a%0a👤 Name: ${name}%0a📞 Phone: ${phone}%0a🎉 Event: ${type}%0a💬 Details: ${msg}`;
+        
+        window.open(`https://wa.me/254798978459?text=${fullMsg}`, '_blank');
+    }
+</script>
+
+</body>
+</html>
+```
